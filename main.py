@@ -4,6 +4,12 @@
 Writes the single Moon-voice review line stored in entry.txt to
 /output/entry.txt after checking the competition gate
 (1-140 characters, one printable line). Deterministic, no network.
+
+The line pairs the two tidal facts only the Moon can report first
+hand: it hauls Earth's oceans around twice a day, and the same
+tidal exchange carries it 3.8 centimetres further away every
+year (laser ranging to the Apollo retroreflectors). The verdict
+"One star, receding" is both the rating and the astronomy.
 """
 from pathlib import Path
 
@@ -21,6 +27,8 @@ def entry_line() -> str:
         raise SystemExit(f"entry is {len(line)} characters; gate allows {GATE_MIN}-{GATE_MAX}")
     if any(ord(ch) < 32 or ord(ch) == 127 for ch in line):
         raise SystemExit("entry must be one printable line without control characters")
+    if "3.8 centimetres" not in line or not line.endswith("receding."):
+        raise SystemExit("entry lost its tidal-recession verdict; restore entry.txt")
     return line
 
 
